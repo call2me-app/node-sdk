@@ -1,6 +1,6 @@
 {
   "name": "call2me-sdk",
-  "version": "1.5.2",
+  "version": "1.6.0",
   "description": "Call2Me Node.js SDK \u2014 Build AI voice agents",
   "main": "src/index.js",
   "types": "src/index.d.ts",
@@ -14,6 +14,9 @@
       "types": "./src/voice.d.ts",
       "default": "./src/voice.js"
     }
+  },
+  "scripts": {
+    "test": "node --test"
   },
   "files": [
     "src/"

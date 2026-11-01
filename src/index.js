@@ -81,6 +81,12 @@ class CallsResource {
    * `call_purpose` and is woven into both the opening line and the system
    * prompt, so the agent states its reason instead of a generic greeting.
    *
+   * `dynamic_variables` ({key: string}) fills `{{key}}` placeholders in the
+   * agent's prompt, opening and closing lines for this call only.
+   * `begin_message` (≤500 chars) is this call's opening line — on outbound
+   * calls the agent's static opening is not used, so this is the way to set it.
+   * Fields left undefined/null are not sent.
+   *
    * Missing from this SDK until 5 Oct 2026 despite the README advertising
    * outbound calling.
    */

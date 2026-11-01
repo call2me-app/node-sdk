@@ -75,6 +75,15 @@ await client.agents.globalStats()
 
 ### Calls
 ```javascript
+// Outbound call (REAL — dialled and charged). dynamic_variables fill {{key}}
+// placeholders in the agent's prompt/opening/closing for this call only;
+// begin_message is this call's opening line (outbound ignores the static one).
+await client.calls.create({
+  agent_id: 'agent_id',
+  to_number: '+15551234567',
+  dynamic_variables: { name: 'Ada', order_id: 'A-42' },
+  begin_message: 'Hi {{name}}, calling about your order {{order_id}}.',
+})
 await client.calls.list(limit, offset, agentId)
 await client.calls.get('call_id')
 await client.calls.end('call_id')
@@ -269,6 +278,9 @@ try {
 - **Support**: [support@call2me.app](mailto:support@call2me.app)
 
 ## Changelog
+
+### 1.6.0 (2026-11-01)
+- `calls.create` accepts `dynamic_variables` (`{key: string}`, fills `{{key}}` in prompt/opening/closing) and `begin_message` (opening line for that call). Typed as `CallCreateParams`.
 
 ### 1.5.2 (2026-10-14)
 - ESM support: `import { Call2Me } from 'call2me-sdk'` now works (was `ERR_PACKAGE_PATH_NOT_EXPORTED`).

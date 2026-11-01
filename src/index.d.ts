@@ -23,6 +23,28 @@ declare module "call2me-sdk" {
     limit?: number;
   }
 
+  /** Body of `calls.create` — places a REAL outbound call (dialled and charged). */
+  export interface CallCreateParams {
+    agent_id: string;
+    to_number: string;
+    from_number?: string;
+    /** Why the call is placed; reaches the agent as `call_purpose`. */
+    topic?: string;
+    metadata?: Record<string, unknown>;
+    /**
+     * Per-call values for `{{key}}` placeholders in the agent's prompt,
+     * opening and closing lines. ≤50 keys, key `^[A-Za-z_][A-Za-z0-9_]{0,63}$`,
+     * value ≤1000 chars, total ≤32 KB.
+     */
+    dynamic_variables?: Record<string, string>;
+    /**
+     * Opening line for this call (≤500 chars). On outbound calls the agent's
+     * static opening is not used, so this is the way to set it.
+     */
+    begin_message?: string;
+    [key: string]: unknown;
+  }
+
   export class Call2Me {
     constructor(apiKey: string, baseUrl?: string);
     agents: {
@@ -38,7 +60,7 @@ declare module "call2me-sdk" {
     calls: {
       list(limit?: number, offset?: number, agentId?: string | null): Promise<any>;
       get(id: string): Promise<any>;
-      create(data: Record<string, unknown>): Promise<any>;
+      create(data: CallCreateParams): Promise<any>;
       end(id: string): Promise<any>;
       recording(id: string): Promise<any>;
     };
