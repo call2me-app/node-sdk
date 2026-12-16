@@ -104,6 +104,7 @@ declare module "call2me-sdk" {
       allowedCountries(): Promise<any>;
       search(params: Record<string, unknown>): Promise<any>;
       purchase(data: Record<string, unknown>): Promise<any>;
+      /** @deprecated Always 402 add_funds_first. Add funds, then use purchase(). */
       checkout(data: Record<string, unknown>): Promise<any>;
       release(number: string): Promise<any>;
     };

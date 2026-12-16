@@ -309,7 +309,7 @@ class NumbersResource {
   search(params) { return this.c._request('GET', '/v1/numbers/search', null, temizle(params)); }
   /** BUYS the number: balance is charged and monthly rent starts. */
   purchase(data) { return this.c._request('POST', '/v1/numbers/purchase', temizle(data)); }
-  /** Checkout link — does not charge by itself. */
+  /** @deprecated Always 402 add_funds_first. Add funds, then use purchase(). */
   checkout(data) { return this.c._request('POST', '/v1/numbers/checkout', temizle(data)); }
   /** PERMANENTLY releases the number; it leaves the account. */
   release(number) { return this.c._request('DELETE', `/v1/numbers/${number}`); }

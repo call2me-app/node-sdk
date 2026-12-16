@@ -12,12 +12,11 @@ Build, deploy, and manage AI voice agents that handle real phone calls, extract 
 - **22 API Resources** — Full coverage of the Call2Me REST API
 - **Voice Agents** — Create agents with 30+ AI models and custom voices
 - **Phone & Web Calls** — Inbound/outbound via SIP, browser, or chat widget
-- **Campaigns** — Bulk outbound calling with CSV upload
 - **Scheduled Calls** — Book follow-ups at specific dates
 - **Post-Call Intelligence** — Auto-extract data and trigger actions
 - **Knowledge Base** — RAG-powered answers from your documents
 - **White-Label** — Custom branding, domain, and tenant management
-- **Payments** — Checkout, saved cards, auto-charge
+- **Payments** — Checkout, payment history
 - **Zero Dependencies** — Uses native `fetch`
 
 ## Installation
@@ -30,7 +29,7 @@ Requires Node.js 18+
 
 ## Getting Your API Key
 
-1. Sign up at [dash.call2me.app](https://dash.call2me.app/signup) — you get **$5 free credit**
+1. Sign up at [dash.call2me.app](https://dash.call2me.app/signup) — you get **$1 free credit**
 2. Go to **API Keys** in the dashboard
 3. Click **Create API Key** and copy your `sk_call2me_...` key
 
@@ -42,12 +41,12 @@ const client = new Call2Me('sk_call2me_...');
 
 // Create an agent (top-level await: use an .mjs file, or wrap in an async function)
 const agent = await client.agents.create({
-  agent_name: 'Sales Agent',
+  agent_name: 'Receptionist',
   voice_id: 'elevenlabs-CFzl8WvPQ92EKMBs2hpS',
   language: 'tr-TR',
   response_engine: {
     type: 'call2me-llm',
-    system_prompt: 'You are a friendly sales agent.'
+    system_prompt: 'You are a receptionist. Answer incoming calls and book appointments.'
   }
 });
 
@@ -101,20 +100,6 @@ await client.knowledgeBases.addSource('kb_id', { type: 'url', content: 'https://
 await client.knowledgeBases.query('kb_id', 'question', topK)
 ```
 
-### Campaigns
-```javascript
-await client.campaigns.list()
-await client.campaigns.get('campaign_id')
-await client.campaigns.create({ name, agent_id, from_number })
-await client.campaigns.update('campaign_id', { name: 'Updated' })
-await client.campaigns.delete('campaign_id')
-await client.campaigns.start('campaign_id')
-await client.campaigns.pause('campaign_id')
-await client.campaigns.resume('campaign_id')
-await client.campaigns.cancel('campaign_id')
-await client.campaigns.contacts('campaign_id')
-```
-
 ### Scheduled Calls
 ```javascript
 await client.schedules.list()
@@ -160,7 +145,7 @@ await client.payments.checkout(50.0, 'USD')
 await client.payments.history(limit)
 await client.payments.savedCards()
 await client.payments.autoCharge()
-await client.payments.updateAutoCharge({ enabled: true, threshold_usd: 5, charge_amount_usd: 50 })
+await client.payments.updateAutoCharge({ enabled: true, threshold_usd: 5, charge_amount_usd: 50 })  // not available yet
 ```
 
 ### API Keys
@@ -224,7 +209,7 @@ await client.interpreters.list() / get(id) / update(id, data) / delete(id) / cal
 ```javascript
 await client.numbers.allowedCountries()
 await client.numbers.search({ country: 'US', area_code: '415' })
-await client.numbers.checkout({ phone_number: '+1415...', agent_id })   // paid
+await client.numbers.purchase({ phone_number: '+1415...', agent_id })   // paid from balance
 await client.sms.send('+1415...', 'Hello', '+1650...')
 await client.sms.list({ direction: 'inbound' })
 ```
@@ -243,10 +228,10 @@ observability pipeline. The POST endpoint is public; sending the API
 key lifts your per-minute ceiling from 10 (anon) to 100.
 
 ```javascript
-await client.events.report('payment_failed', 'Paddle rejected the webhook', {
+await client.events.report('payment_failed', 'Card was declined', {
   source: 'api',
   severity: 'error',
-  meta: { payment_id: 'pay_abc', provider: 'paddle' },
+  meta: { payment_id: 'pay_abc', provider: 'stripe' },
 });
 
 // Admin-only, requires a dashboard session token (JWT) — sk_ API keys get 401:
@@ -278,6 +263,10 @@ try {
 - **Support**: [support@call2me.app](mailto:support@call2me.app)
 
 ## Changelog
+
+### 1.6.1 (2026-12-16)
+- Documentation only, no behavior change. Corrected the sign-up credit and the number purchase example, and marked `numbers.checkout` as deprecated.
+- Removed the bulk calling section. Telemarketing and robocalls are not allowed under the [Terms of Service](https://call2me.app/terms/).
 
 ### 1.6.0 (2026-11-01)
 - `calls.create` accepts `dynamic_variables` (`{key: string}`, fills `{{key}}` in prompt/opening/closing) and `begin_message` (opening line for that call). Typed as `CallCreateParams`.
